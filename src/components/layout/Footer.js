@@ -6,6 +6,12 @@ class Footer extends React.Component {
     constructor(props) {
         super(props)
         this.submitThemeColor = this.submitThemeColor.bind(this)
+        if(localStorage.getItem('bg-color')){
+            document
+            .documentElement
+            .style
+            .setProperty("--main-color", localStorage.getItem('bg-color'));
+        }
     }
     submitThemeColor(color) {
         if (color) {
@@ -15,6 +21,7 @@ class Footer extends React.Component {
         };
         componentWillReceiveProps(nextprops){
             console.log('UNSAFE_componentWillReceiveProps: ' +JSON.stringify(nextprops))
+            localStorage.setItem('bg-color',nextprops.themeColor.color)
             document
             .documentElement
             .style
